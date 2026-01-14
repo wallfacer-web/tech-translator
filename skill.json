@@ -1,0 +1,75 @@
+{
+  "name": "tech-translator",
+  "description": "Professional bidirectional scientific and technical translation skill: English-Chinese and Chinese-English, with terminology management, metaphor handling, and quality assurance",
+  "version": "2.0.0",
+  "author": "Translation Team",
+  "tags": ["translation", "english", "chinese", "scientific", "technical", "localization", "bidirectional", "英汉翻译", "汉英翻译"],
+  "category": "writing",
+  "authoring_style": "structured",
+  "complexity": "advanced",
+  "use_cases": [
+    "Translate scientific papers from English to Chinese",
+    "Translate technical documentation from Chinese to English",
+    "Localize software documentation bidirectionally",
+    "Create bilingual technical glossaries",
+    "Review translation quality in both directions",
+    "Handle terminology consistency across languages"
+  ],
+  "requirements": {
+    "minimax_model": "M2.1",
+    "context_window": "64000",
+    "mcp_servers": ["tavily", "sequential-thinking"],
+    "dependencies": []
+  },
+  "examples": [
+    {
+      "input": "Translate this technical document from English to Chinese",
+      "output": "High-quality Chinese translation with proper terminology"
+    },
+    {
+      "input": "Translate this Chinese research abstract to English",
+      "output": "Academic English translation following scientific writing conventions"
+    },
+    {
+      "input": "Create a bilingual glossary for this AI research paper",
+      "output": "Structured terminology database in both English and Chinese"
+    },
+    {
+      "input": "Review this EN->CN translation and check terminology consistency",
+      "output": "Quality report with issues and suggestions"
+    },
+    {
+      "input": "Check this CN->EN translation for academic writing style",
+      "output": "Academic style review and improvement suggestions"
+    }
+  ],
+  "languages": {
+    "source": ["English", "Simplified Chinese"],
+    "target": ["Simplified Chinese", "English"],
+    "pairs": ["en-zh", "zh-en"],
+    "auto_detect": true
+  },
+  "translation_directions": {
+    "en-zh": {
+      "name": "English to Chinese",
+      "description": "Translate scientific/technical content from English to Simplified Chinese",
+      "common_domains": ["AI/ML", "Software Engineering", "Cloud Computing", "Data Science"]
+    },
+    "zh-en": {
+      "name": "Chinese to English",
+      "description": "Translate scientific/technical content from Simplified Chinese to English",
+      "common_domains": ["Academic Writing", "Technical Documentation", "Research Papers"]
+    }
+  },
+  "domains": [
+    "artificial intelligence",
+    "machine learning",
+    "software engineering",
+    "computer science",
+    "physics",
+    "chemistry",
+    "biology",
+    "medicine",
+    "engineering"
+  ]
+}

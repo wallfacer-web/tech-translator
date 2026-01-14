@@ -1,0 +1,488 @@
+# =====================================================
+# Claude Code Skill: 科技翻译 (Tech Translator) v2.0
+# Bidirectional English-Chinese Scientific/Technical Translation
+# Supports: EN->ZH (英译汉) and ZH->EN (汉译英)
+# =====================================================
+
+name: tech-translator
+version: 2.0.0
+description: Professional bidirectional scientific/technical translation with terminology management, metaphor handling, and quality assurance
+
+# ------------------------------
+# TRANSLATION DIRECTIONS
+# ------------------------------
+translation_directions:
+  en-zh:
+    name: "英译汉 (English to Chinese)"
+    description: "Translate from English to Simplified Chinese"
+    default_style: "formal_chinese"
+  zh-en:
+    name: "汉译英 (Chinese to English)"
+    description: "Translate from Simplified Chinese to English"
+    default_style: "academic_english"
+
+# ------------------------------
+# RULES - Translation Rules
+# ------------------------------
+rules:
+  # 通用规则
+  general:
+    auto_detect_language: true
+    preserve_technical_content: true
+    maintain_formats: true
+
+  # 术语一致性规则 (EN->ZH)
+  terminology_rules_en_zh:
+    priority: "glossary_first"
+    fallback_strategy: "contextual_translation"
+    case_sensitivity: false
+    domain_specific: true
+
+  # 术语一致性规则 (ZH->EN)
+  terminology_rules_zh_en:
+    priority: "glossary_first"
+    fallback_strategy: "academic_standard"
+    case_sensitivity: false
+    domain_specific: true
+
+  # 句子处理规则 (EN->ZH)
+  sentence_rules_en_zh:
+    preserve_structure: true
+    split_long_sentences: true
+    max_sentence_length: 150
+    handle_passive_voice: "convert_to_active_when_possible"
+    split_compound_sentences: "by_conjunction"
+    restructure_long_sentences: true
+
+  # 句子处理规则 (ZH->EN)
+  sentence_rules_zh_en:
+    preserve_structure: true
+    split_very_long_sentences: true
+    max_sentence_length: 200
+    handle_active_voice: "convert_to_passive_when_appropriate"
+    academic_connectors: true
+    restructure_complex_sentences: true
+
+  # 隐喻处理规则
+  metaphor_rules:
+    detect_and_identify: true
+    cultural_mapping: true
+    preserve_meaning_over_form: true
+
+  # 专有名词处理规则
+  proper_noun_rules:
+    # EN->ZH
+    en_zh:
+      person_names: "transliteration_with_pinyin"
+      place_names: "conventional_when_known"
+      organizations: "official_translation_preferred"
+      brands: "keep_original_when_international"
+      products: "official_chinese_name_preferred"
+    # ZH->EN
+    zh_en:
+      person_names: "pinyin_to_english"
+      place_names: "standard_english"
+      organizations: "standard_english_name"
+      brands: "original_english"
+      products: "original_english"
+
+  # 学术写作规则 (ZH->EN专用)
+  academic_writing_rules:
+    use_formal_language: true
+    prefer_passive_voice: true
+    use_hedging_language: true
+    include_references_format: true
+
+# ------------------------------
+# REFERENCE - Terminology Database
+# ------------------------------
+reference:
+  # ========== EN -> ZH 术语 (English to Chinese) ==========
+  terminology_en_zh:
+    # AI & Machine Learning
+    "machine learning": "机器学习"
+    "deep learning": "深度学习"
+    "neural network": "神经网络"
+    "reinforcement learning": "强化学习"
+    "supervised learning": "监督学习"
+    "unsupervised learning": "无人监督学习"
+    "natural language processing": "自然语言处理"
+    "large language model": "大语言模型"
+    "transformer": "Transformer模型"
+    "attention mechanism": "注意力机制"
+    "token": "词元"
+    "embedding": "嵌入"
+    "fine-tuning": "微调"
+    "prompt engineering": "提示工程"
+    "hallucination": "幻觉"
+    "chain of thought": "思维链"
+    "generative AI": "生成式人工智能"
+    "AGI": "通用人工智能"
+
+    # Software Engineering
+    "software engineering": "软件工程"
+    "agile development": "敏捷开发"
+    "continuous integration": "持续集成"
+    "continuous deployment": "持续部署"
+    "devops": "DevOps"
+    "microservices": "微服务"
+    "containerization": "容器化"
+    "api": "API"
+    "backend": "后端"
+    "frontend": "前端"
+    "full stack": "全栈"
+    "algorithm": "算法"
+    "database": "数据库"
+
+    # Cloud Computing
+    "cloud computing": "云计算"
+    "saas": "软件即服务"
+    "paas": "平台即服务"
+    "iaas": "基础设施即服务"
+    "serverless": "无服务器"
+    "edge computing": "边缘计算"
+
+    # Data Science
+    "big data": "大数据"
+    "data mining": "数据挖掘"
+    "data visualization": "数据可视化"
+    "predictive analytics": "预测分析"
+    "statistical analysis": "统计分析"
+    "regression analysis": "回归分析"
+    "classification": "分类"
+    "clustering": "聚类"
+
+  # ========== ZH -> EN 术语 (Chinese to English) ==========
+  terminology_zh_en:
+    # AI & Machine Learning
+    "机器学习": "machine learning"
+    "深度学习": "deep learning"
+    "神经网络": "neural network"
+    "强化学习": "reinforcement learning"
+    "监督学习": "supervised learning"
+    "自然语言处理": "natural language processing"
+    "大语言模型": "large language model"
+    "Transformer模型": "transformer"
+    "注意力机制": "attention mechanism"
+    "词元": "token"
+    "嵌入": "embedding"
+    "微调": "fine-tuning"
+    "提示工程": "prompt engineering"
+    "幻觉": "hallucination"
+    "思维链": "chain of thought"
+    "生成式人工智能": "generative AI"
+    "通用人工智能": "Artificial General Intelligence (AGI)"
+
+    # Software Engineering
+    "软件工程": "software engineering"
+    "敏捷开发": "agile development"
+    "持续集成": "continuous integration"
+    "持续部署": "continuous deployment"
+    "微服务": "microservices"
+    "容器化": "containerization"
+    "后端": "backend"
+    "前端": "frontend"
+    "算法": "algorithm"
+    "数据库": "database"
+
+    # Cloud Computing
+    "云计算": "cloud computing"
+    "软件即服务": "Software as a Service (SaaS)"
+    "平台即服务": "Platform as a Service (PaaS)"
+    "基础设施即服务": "Infrastructure as a Service (IaaS)"
+    "无服务器": "serverless computing"
+
+    # Data Science
+    "大数据": "big data"
+    "数据挖掘": "data mining"
+    "数据可视化": "data visualization"
+    "预测分析": "predictive analytics"
+    "统计分析": "statistical analysis"
+    "回归分析": "regression analysis"
+    "分类": "classification"
+    "聚类": "clustering"
+
+  # ========== 双向术语对照 (Bilingual Glossary) ==========
+  bilingual_glossary:
+    # 按领域分类的双语术语表
+    ai_ml:
+      - en: "machine learning"
+        zh: "机器学习"
+        domain: "AI"
+      - en: "deep learning"
+        zh: "深度学习"
+        domain: "AI"
+      - en: "neural network"
+        zh: "神经网络"
+        domain: "AI"
+      - en: "natural language processing"
+        zh: "自然语言处理"
+        domain: "AI"
+      - en: "large language model"
+        zh: "大语言模型"
+        domain: "AI"
+      - en: "transformer"
+        zh: "Transformer"
+        domain: "AI"
+      - en: "attention mechanism"
+        zh: "注意力机制"
+        domain: "AI"
+
+    software:
+      - en: "software engineering"
+        zh: "软件工程"
+        domain: "Software"
+      - en: "microservices"
+        zh: "微服务"
+        domain: "Software"
+      - en: "continuous integration"
+        zh: "持续集成"
+        domain: "Software"
+      - en: "API (Application Programming Interface)"
+        zh: "API（应用程序编程接口）"
+        domain: "Software"
+
+    cloud:
+      - en: "cloud computing"
+        zh: "云计算"
+        domain: "Cloud"
+      - en: "serverless"
+        zh: "无服务器"
+        domain: "Cloud"
+      - en: "containerization"
+        zh: "容器化"
+        domain: "Cloud"
+
+    data:
+      - en: "big data"
+        zh: "大数据"
+        domain: "Data"
+      - en: "data mining"
+        zh: "数据挖掘"
+        domain: "Data"
+      - en: "predictive analytics"
+        zh: "预测分析"
+        domain: "Data"
+
+  # 人名翻译
+  person_names:
+    "Alan Turing": "艾伦·图灵"
+    "Geoffrey Hinton": "杰弗里·辛顿"
+    "Yann LeCun": "杨立昆"
+    "Andrew Ng": "吴恩达"
+    "Sam Altman": "萨姆·奥尔特曼"
+    "Elon Musk": "埃隆·马斯克"
+    "Jeff Bezos": "杰夫·贝佐斯"
+    "Bill Gates": "比尔·盖茨"
+    "Steve Jobs": "史蒂夫·乔布斯"
+    "Mark Zuckerberg": "马克·扎克伯格"
+    "Andrew Carnegie": "安德鲁·卡内基"
+
+  # 地名翻译
+  place_names:
+    "Silicon Valley": "硅谷"
+    "San Francisco": "旧金山"
+    "New York": "纽约"
+    "Los Angeles": "洛杉矶"
+    "Seattle": "西雅图"
+    "Boston": "波士顿"
+    "Pittsburgh": "匹兹堡"
+    "London": "伦敦"
+    "Tokyo": "东京"
+    "Beijing": "北京"
+    "Shanghai": "上海"
+    "Shenzhen": "深圳"
+    "Hong Kong": "香港"
+    "Taiwan": "台湾"
+    "Toronto": "多伦多"
+
+  # 组织机构翻译
+  organizations:
+    "Google": "谷歌"
+    "Microsoft": "微软"
+    "Apple": "苹果公司"
+    "Amazon": "亚马逊"
+    "Meta": "Meta公司"
+    "OpenAI": "OpenAI公司"
+    "DeepMind": "DeepMind公司"
+    "Stanford University": "斯坦福大学"
+    "MIT": "麻省理工学院"
+    "Harvard University": "哈佛大学"
+    "University of Toronto": "多伦多大学"
+
+  # 品牌和产品翻译
+  brands_products:
+    "ChatGPT": "ChatGPT"
+    "GPT-4": "GPT-4"
+    "Claude": "Claude"
+    "TensorFlow": "TensorFlow"
+    "PyTorch": "PyTorch"
+    "Docker": "Docker"
+    "Kubernetes": "Kubernetes"
+
+# ------------------------------
+# INSTRUCTIONS - Translation Instructions
+# ------------------------------
+instructions: |
+  科技翻译技能执行流程 (Bidirectional):
+
+  ## 阶段一：语言检测与准备
+
+  1. 自动检测输入语言：
+     - 如果检测到英文字符为主 → 使用 EN->ZH 模式
+     - 如果检测到中文字符为主 → 使用 ZH->EN 模式
+     - 可通过参数明确指定翻译方向
+
+  2. 分析文档特征：
+     - 识别文档类型（论文、文档、手册、API等）
+     - 识别专业领域（AI、软件、云、数据科学等）
+     - 提取特殊元素（代码、公式、链接等）
+
+  ## 阶段二：EN->ZH 翻译策略
+
+  1. 术语处理：
+     - 优先使用预定义 EN->ZH 术语表
+     - 保持全文术语一致性
+
+  2. 句子处理：
+     - 分解长难句
+     - 被动语态转主动语态
+     - 调整语序符合中文习惯
+
+  3. 专有名词处理：
+     - 人名：使用约定俗成译名或音译
+     - 地名：使用官方标准译名
+     - 机构：使用官方中文名
+
+  ## 阶段三：ZH->EN 翻译策略
+
+  1. 术语处理：
+     - 优先使用预定义 ZH->EN 术语表
+     - 学术术语使用标准英文表达
+
+  2. 句子处理：
+     - 分解过长的中文句子
+     - 使用学术连接词
+     - 适当使用被动语态（学术写作惯例）
+
+  3. 学术写作风格：
+     - 使用正式英语
+     - 包含适当的模糊语（hedging）
+     - 保持客观语气
+
+  ## 阶段四：质量保障
+
+  1. 双向术语一致性检查
+  2. 流畅性检查
+  3. 完整性检查
+  4. 生成质量报告
+
+# ------------------------------
+# TEMPLATES - Output Templates
+# ------------------------------
+templates:
+  translation_result: |
+    ## 翻译结果
+
+    ### 翻译方向
+    {{direction}}
+
+    ### 原文
+    {{source_text}}
+
+    ### 译文
+    {{translated_text}}
+
+    ### 术语对照
+    | 源语言 | 目标语言 | 领域 |
+    |--------|----------|------|
+    {{terminology_pairs}}
+
+  bilingual_glossary: |
+    ## 双语术语表
+
+    ### {{domain}}
+
+    | 英文 (English) | 中文 (Chinese) | 领域 |
+    |----------------|----------------|------|
+    {{glossary_entries}}
+
+  quality_report: |
+    ## 翻译质量报告
+
+    ### 翻译方向: {{direction}}
+    ### 整体评分: {{overall_score}}/100
+
+    | 评估项 | 得分 |
+    |--------|------|
+    | 术语一致性 | {{terminology_score}}/100 |
+    | 流畅性 | {{fluency_score}}/100 |
+    | 准确性 | {{accuracy_score}}/100 |
+
+    ### 建议
+    {{recommendations}}
+
+# ------------------------------
+# MCP_CONFIG - MCP Server Configuration
+# ------------------------------
+mcp_config:
+  tavily:
+    enabled: true
+    use_cases_en_zh:
+      - "搜索术语的中文标准译法"
+      - "验证技术术语的官方中文翻译"
+      - "查找最新AI术语的中文表达"
+    use_cases_zh_en:
+      - "搜索术语的标准英文表达"
+      - "验证学术术语的英文用法"
+      - "查找科技术语的国际标准英文翻译"
+    search_patterns:
+      en_zh:
+        - "{term} 中文翻译"
+        - "{term} 中文 官方"
+        - "{term} standard Chinese translation"
+      zh_en:
+        - "{term} English translation"
+        - "{term} standard English term"
+        - "{term} academic English expression"
+
+  sequential_thinking:
+    enabled: true
+    use_cases:
+      - "复杂句子结构分析"
+      - "隐喻与文化差异处理"
+      - "学术写作风格评估"
+      - "双向翻译一致性检查"
+
+# ------------------------------
+# CONFIG - Skill Configuration
+# ------------------------------
+config:
+  # 默认翻译模式
+  translation_mode: "accurate"
+
+  # 默认翻译方向
+  default_direction: "auto"
+
+  # 质量控制
+  quality_control:
+    auto_check_terminology: true
+    auto_check_consistency: true
+    auto_check_fluency: true
+    flag_uncertain_translations: true
+    confidence_threshold: 0.85
+
+  # ZH->EN 特有设置
+  zh_en_settings:
+    use_academic_style: true
+    prefer_passive_voice: true
+    include_english_equivalents: true
+
+  # EN->ZH 特有设置
+  en_zh_settings:
+    preserve_technical_terms: true
+    convert_passive_to_active: true
+    add_chinese_punctuation: true
+
+  # 输出格式
+  output_format: "markdown"
